@@ -18,9 +18,9 @@ hill_315 <- terra::shade(slope, aspect, angle = 40, direction = 315, normalize =
 hill_combo <- (hill_270 + hill_315) / 2
 
 ## import nutcracker data ##
-nucra_2_6_diff <- rast(readRDS("C:/Users/kfrac/Downloads/LOL neue Maps/nucra_2_6_diff.rds"))
-nucra_8_5_diff <- rast(readRDS("C:/Users/kfrac/Downloads/LOL neue Maps/nucra_8_5_diff.rds"))
-nucra_cur_diff <- rast(readRDS("C:/Users/kfrac/Downloads/LOL neue Maps/nucra_cur_diff.rds"))
+nucra_2_6_diff <- rast(readRDS("C:/Users/kfrac/Documents/biotic_interactions/data/nucra_2_6_diff.rds"))
+nucra_8_5_diff <- rast(readRDS("C:/Users/kfrac/Documents/biotic_interactions/data/nucra_8_5_diff.rds"))
+nucra_cur_diff <- rast(readRDS("C:/Users/kfrac/Documents/biotic_interactions/data/nucra_cur_diff.rds"))
 
 stack <- c(nucra_cur_diff, nucra_2_6_diff, nucra_8_5_diff)
 names(stack) <- c("Current", "Scenario 2.6°", "Scenario 8.5°")
@@ -32,8 +32,14 @@ tm_shape(hill_combo) +
   tm_raster(col.scale = tm_scale(values = gray(0:100 / 100), n = 100),
             col.legend = tm_legend_hide()) +
   tm_shape(nucra_2_6_diff) +
-  tm_raster(col.scale = tm_scale_continuous(values = "-brewer.rd_bu"),
-            col_alpha = 0.75)
+  tm_raster(col.scale = tm_scale_continuous(values = "brewer.rd_bu"),
+            col_alpha = 0.75,
+            col.legend = tm_legend(
+              title = "",
+              reverse = TRUE,
+              orientation = "landscape",
+              position = c(0.2, 0.1),
+              frame = FALSE))
 
 # facetted stack
 tm_shape(hill_combo) +
